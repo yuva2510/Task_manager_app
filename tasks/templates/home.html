@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>My Tasks</h2>
+<a href="{% url 'add_task' %}">Add Task</a> | 
+<a href="{% url 'logout' %}">Logout</a>
+<ul>
+{% for task in tasks %}
+  <li>
+    {{ task.title }} - {% if task.completed %}✅{% else %}❌{% endif %}
+    (<a href="{% url 'edit_task' task.id %}">Edit</a>)
+  </li>
+{% empty %}
+  <p>No tasks yet!</p>
+{% endfor %}
+</ul>
+{% endblock %}
